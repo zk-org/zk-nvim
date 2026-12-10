@@ -112,12 +112,10 @@ end
 ---@return table LSP location object
 ---@see https://microsoft.github.io/language-server-protocol/specifications/specification-current/#location
 function M.get_lsp_location_from_caret()
-	local params = make_range_zk()
-
 	local row, col = unpack(vim.api.nvim_win_get_cursor(0))
 	local position = { line = row, character = col }
 	return fix_cursor_location({
-		uri = params.textDocument.uri,
+		uri = vim.uri_from_bufnr(0),
 		range = {
 			start = position,
 			["end"] = position,
